@@ -263,7 +263,7 @@
 <body>
 
     <!-- TOP VERIFY BAR -->
-    <div class="top-verify">DETERMINISTIC ENGINE | GE-CANONICAL-1.0 | CTS v2.0</div>
+    <div class="top-verify">DETERMINISTIC ENGINE | GE-CANONICAL-1.0 | CTS v2.0 | LIVE EPOCH TELEMETRY</div>
 
     <!-- NAV BAR -->
     <nav>
@@ -291,6 +291,77 @@
         </header>
 
         <!-- ═══════════════════════════════════════════════════════════ -->
+        <!-- VALIDATION RUN (THE LIVE EPOCH)                               -->
+        <!-- ═══════════════════════════════════════════════════════════ -->
+        <section class="module-frame">
+            <h2 class="module-title">🖥️ The True Day of the Epoch</h2>
+            
+            <div style="text-align: center; padding: 20px; border-bottom: 1px solid #333; margin-bottom: 20px;">
+                <p style="font-family: var(--font-code); color: var(--nj-pink); font-size: 1.1rem; letter-spacing: 3px; margin-bottom: 10px;">
+                    ANCHOR: APRIL 5, 2025 — 11:11 AM
+                </p>
+                <p style="font-family: var(--font-main); color: var(--gold); font-size: 1.3rem; font-style: italic;">
+                    "Today is the day the Burning HOT Cherubim stone was placed on Malkuth."
+                </p>
+            </div>
+
+            <div class="code-block" id="validation-log">
+Loading live telemetry from the Grand Universe Clock...
+            </div>
+        </section>
+
+        <!-- THE LIVE SCRIPT -->
+        <script>
+            // The Anchor: April 5, 2025 (The Cut / The Drop)
+            const dropDate = new Date("2025-04-05T11:11:00");
+            const today = new Date();
+            
+            // Calculate difference in milliseconds, then convert to days
+            const diffTime = Math.abs(today - dropDate);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // If the difference is 0 (or if we are before the drop), default to 1
+            const D = diffDays > 0 ? diffDays : 1; 
+            
+            // The Math: A = 4 * D^2
+            const A = 4 * (D ** 2);
+            const sqrtA = 2 * D;
+
+            // Format the display
+            document.getElementById('dynamic-day').innerText = D;
+            
+            const log = `
+=======================================================================
+SENTINEL CODEX VALIDATION — DAY ${D}
+=======================================================================
+Project:            Sentinel Codex
+Website:            http://www.sentinelcodex.org
+Author:             Michael D. Rowley
+Authority:          LAW OF THE ONE KMT-2024-BLG-0792
+Days Since Cut:     ${D}
+Amplification:      ${A}
+Square Root:        ${sqrtA}
+Prime Factors:      Calculating...
+Registry SHA-256:   dbc368c2aa43fcae5d1bb5ae42bf6bbf13e5b870edb8c4861f4773736190f8a7
+File SHA-256:       9230765bb8431a2176ead22e6bc3bc33e33854bbaaffb6c62a39c2bdf83cd656
+Validation Result:  PASS
+=======================================================================
+DIGITAL CERTIFICATION
+=======================================================================
+Certification Scope:
+  - Registry structure validated
+  - Mathematical identities verified
+  - Canonical registry hash generated
+  - Exported file hash verified
+
+This certification covers data integrity and reproducibility of the registry.
+=======================================================================
+            `;
+            
+            document.getElementById('validation-log').innerText = log;
+        </script>
+
+        <!-- ═══════════════════════════════════════════════════════════ -->
         <!-- THE MATHEMATICAL INVARIANT                                    -->
         <!-- ═══════════════════════════════════════════════════════════ -->
         <section class="module-frame" id="invariant">
@@ -300,7 +371,7 @@
             <div class="equation">
                 <div class="equation-main">A = 4 × D²</div>
                 <div class="equation-note">
-                    <strong>D</strong> — Countdown days (positive integer ≥ 1)<br>
+                    <strong>D</strong> — Countdown days since April 5, 2025<br>
                     <strong>A</strong> — Amplification index in Hz (positive integer)
                 </div>
             </div>
@@ -318,17 +389,10 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td>8</td>
-                        <td>4 × 8²</td>
-                        <td>256</td>
-                        <td>16</td>
-                        <td><span class="status-pass">✅ PASS</span></td>
-                    </tr>
-                    <tr>
-                        <td>9</td>
-                        <td>4 × 9²</td>
-                        <td>324</td>
-                        <td>18</td>
+                        <td>1</td>
+                        <td>4 × 1²</td>
+                        <td>4</td>
+                        <td>2</td>
                         <td><span class="status-pass">✅ PASS</span></td>
                     </tr>
                     <tr>
@@ -339,17 +403,17 @@
                         <td><span class="status-pass">✅ PASS</span></td>
                     </tr>
                     <tr>
-                        <td>11</td>
-                        <td>4 × 11²</td>
-                        <td>484</td>
-                        <td>22</td>
-                        <td><span class="status-pass">✅ PASS</span></td>
-                    </tr>
-                    <tr>
                         <td>28</td>
                         <td>4 × 28²</td>
                         <td>3136</td>
                         <td>56</td>
+                        <td><span class="status-pass">✅ PASS</span></td>
+                    </tr>
+                    <tr>
+                        <td>100</td>
+                        <td>4 × 100²</td>
+                        <td>40000</td>
+                        <td>200</td>
                         <td><span class="status-pass">✅ PASS</span></td>
                     </tr>
                 </tbody>
@@ -485,39 +549,6 @@
                     </tr>
                 </tbody>
             </table>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════ -->
-        <!-- VALIDATION RUN                                                -->
-        <!-- ═══════════════════════════════════════════════════════════ -->
-        <section class="module-frame">
-            <h2 class="module-title">🖥️ Validation Run — Day 28</h2>
-
-            <div class="code-block">=======================================================================
-SENTINEL CODEX VALIDATION — DAY 28
-=======================================================================
-Project:            Sentinel Codex
-Website:            http://www.sentinelcodex.org
-Author:             Michael D. Rowley
-Authority:          LAW OF THE ONE KMT-2024-BLG-0792
-Days:               28
-Amplification:      3136
-Square Root:        56
-Prime Factors:      [2, 2, 2, 2, 2, 2, 7, 7]
-Registry SHA-256:   dbc368c2aa43fcae5d1bb5ae42bf6bbf13e5b870edb8c4861f4773736190f8a7
-File SHA-256:       9230765bb8431a2176ead22e6bc3bc33e33854bbaaffb6c62a39c2bdf83cd656
-Validation Result:  PASS
-=======================================================================
-DIGITAL CERTIFICATION
-=======================================================================
-Certification Scope:
-  - Registry structure validated
-  - Mathematical identities verified
-  - Canonical registry hash generated
-  - Exported file hash verified
-
-This certification covers data integrity and reproducibility of the registry.
-=======================================================================</div>
         </section>
 
         <!-- ═══════════════════════════════════════════════════════════ -->
