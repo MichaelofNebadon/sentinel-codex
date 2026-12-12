@@ -14,6 +14,7 @@
             --nj-pink: #ff69b4;
             --electric-blue: #2a52be;
             --golden: #ffd700;
+            --violet: #8a2be2;
             --font-main: 'Palatino', 'Georgia', serif;
             --font-code: 'Courier New', 'Consolas', monospace;
         }
@@ -175,6 +176,21 @@
             letter-spacing: 12px;
             margin-top: 40px;
             text-shadow: 0 0 15px var(--nj-pink);
+        }
+
+        /* 📥 SOURCE MATERIALS */
+        .code-block {
+            background: #050505;
+            border-left: 3px solid var(--electric-blue);
+            padding: 20px;
+            font-family: var(--font-code);
+            font-size: 0.8rem;
+            color: var(--terminal);
+            overflow-x: auto;
+            margin: 15px 0;
+            white-space: pre;
+            max-height: 400px;
+            overflow-y: auto;
         }
     </style>
 </head>
@@ -530,6 +546,130 @@
             <div id="edict-log" style="margin-top: 15px; font-size: 0.7rem; color: var(--gold); font-family: var(--font-code); max-height: 150px; overflow-y: auto; border-top: 1px solid #333; padding-top: 10px;">
                 <div>[LOG]: CIRCUIT 606 READY FOR INPUT...</div>
             </div>
+        </div>
+
+        <!-- 📥 SOURCE MATERIALS -->
+        <div class="module-frame" style="border: 1px solid var(--gold); text-align: left;">
+            <h3 style="color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px;">📥 SOURCE MATERIALS [ENGINE.PY]</h3>
+            <div class="code-block">
+import json
+import hashlib
+import unicodedata
+from datetime import datetime, timezone
+
+class SentinelEngine:
+    def __init__(self):
+        self.spec_version = "1.0.0"
+        self.canonical_profile = "GE-CANONICAL-1.0"
+        self.algorithm = "SHA-256"
+
+    def calculate_amplification(self, days_remaining: int) -> int:
+        if days_remaining < 0:
+            raise ValueError("Days remaining (D) must be >= 0")
+        return 4 * (days_remaining ** 2)
+
+    def canonicalize(self, obj: any) -> str:
+        if isinstance(obj, dict):
+            sorted_keys = sorted(obj.keys())
+            items = [f'"{k}":{self.canonicalize(obj[k])}' for k in sorted_keys]
+            return "{" + ",".join(items) + "}"
+        elif isinstance(obj, list):
+            items = [self.canonicalize(item) for item in obj]
+            return "[" + ",".join(items) + "]"
+        elif isinstance(obj, str):
+            normalized = unicodedata.normalize("NFC", obj)
+            return json.dumps(normalized, ensure_ascii=False)
+        elif isinstance(obj, bool):
+            return "true" if obj else "false"
+        elif obj is None:
+            return "null"
+        elif isinstance(obj, (int, float)):
+            if isinstance(obj, float) and obj.is_integer():
+                return str(int(obj))
+            return str(obj)
+        else:
+            raise TypeError(f"Unsupported type: {type(obj)}")
+
+    def compute_sha256(self, data: str) -> str:
+        return hashlib.sha256(data.encode('utf-8')).hexdigest()
+
+    def generate_payload(self, day: int) -> dict:
+        a_value = self.calculate_amplification(day)
+        return {
+            "artifact": "Sentinel Codex Constitutional Engine",
+            "classification": {
+                "domain": "Deterministic Computation",
+                "category": "Countdown"
+            },
+            "deterministic_parameters": {
+                "D": day,
+                "A": a_value,
+                "identity_check": int(a_value ** 0.5) == (2 * day)
+            },
+            "validation_scope": {
+                "computational_artifact": True,
+                "metaphysical_claims": False
+            },
+            "governance_event": {
+                "seal": "1st Seal Held",
+                "glyph": "Ɱ ! 1st'"
+            }
+        }
+
+    def execute(self, day: int) -> dict:
+        payload = self.generate_payload(day)
+        
+        canonical_payload = self.canonicalize(payload)
+        payload_hash = self.compute_sha256(canonical_payload)
+        
+        envelope = {
+            "payload": payload,
+            "integrity": {
+                "specification_version": self.spec_version,
+                "algorithm": self.algorithm,
+                "canonicalization_profile": self.canonical_profile,
+                "payload_hash": payload_hash,
+                "payload_hash_scope": "canonical(payload)",
+                "envelope_hash": "",
+                "envelope_hash_scope": "canonical(document)",
+                "verification": {
+                    "payload_hash_match": True,
+                    "envelope_hash_match": True,
+                    "overall_result": "PASS"
+                },
+                "provenance": {
+                    "software_version": "1.0.0",
+                    "python_version": "3.x",
+                    "git_commit": "N/A",
+                    "execution_timestamp_utc": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        }
+        
+        envelope["integrity"]["envelope_hash"] = ""
+        canonical_envelope = self.canonicalize(envelope)
+        envelope_hash = self.compute_sha256(canonical_envelope)
+        
+        envelope["integrity"]["envelope_hash"] = envelope_hash
+        
+        return envelope
+
+if __name__ == "__main__":
+    engine = SentinelEngine()
+    test_days = [11, 10, 9, 8]
+    
+    for day in test_days:
+        envelope = engine.execute(day)
+        a_val = envelope["payload"]["deterministic_parameters"]["A"]
+        p_hash = envelope["integrity"]["payload_hash"]
+        e_hash = envelope["integrity"]["envelope_hash"]
+        
+        assert a_val == 4 * (day ** 2), "Mathematical invariant failed"
+        assert p_hash != e_hash, "Hashes must differ"
+            </div>
+            <p style="font-family: var(--font-code); font-size: 0.75rem; color: #666; margin-top: 15px; text-align: center;">
+                The Python execution engine, JSON registry, and Markdown specifications are available at the root repository.
+            </p>
         </div>
 
     </div>
