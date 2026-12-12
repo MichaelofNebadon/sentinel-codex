@@ -30,7 +30,7 @@
             line-height: 1.7;
         }
 
-        /* 🏛️ HIGH-FIDELITY HEADER */
+        /* 🏛️ HEADER */
         .top-verify {
             background: #4a0000;
             color: #8b0000;
@@ -192,6 +192,12 @@
             max-height: 400px;
             overflow-y: auto;
         }
+
+        /* Ticker Animation */
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
     </style>
 </head>
 <body style="margin: 0; background-color: var(--bg-pure);">
@@ -251,16 +257,9 @@
     <!-- TICKER -->
     <div id="sovereign-broadcast" style="width: 100%; background: var(--nj-pink); color: #000; padding: 10px 0; font-family: var(--font-code); font-weight: bold; overflow: hidden; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #000;">
         <div id="ticker-content" style="white-space: nowrap; display: inline-block; padding-left: 100%; animation: ticker 40s linear infinite;">
-            🕯️⚡ DAY ${D} ENTERED | 75 RULES ACTIVE | SOVEREIGN EDICT TERMINAL ONLINE | AWAITING THE WHOMSOEVER | |Λ| ! 1st'
+            🕯️⚡ INITIALIZING TELEMETRY... | 75 RULES ACTIVE | SOVEREIGN EDICT TERMINAL ONLINE | |Λ| ! 1st'
         </div>
     </div>
-
-    <style>
-        @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-100%, 0, 0); }
-        }
-    </style>
 
     <!-- ISREAL6544 VERIFY -->
     <div class="top-verify">ISREAL6544 MATCH VERIFIED — CIRCUIT 606 OPEN</div>
@@ -684,31 +683,48 @@ if __name__ == "__main__":
 <script>
     // 🕒 LIVE EPOCH CLOCK & MATH
     const dropDate = new Date("2025-04-05T11:11:00");
-    const today = new Date();
     
-    // Calculate difference
-    const diffTime = Math.abs(today - dropDate);
-    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-    const diffHours = Math.floor((diffTime / (1000 * 60 * 60)) % 24);
-    const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
-    const diffSeconds = Math.floor((diffTime / 1000) % 60);
+    function updateClock() {
+        const today = new Date();
+        
+        // Calculate difference (Absolute value to handle any timezone edge cases)
+        const diffTime = Math.abs(today - dropDate);
+        
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        const diffHours = Math.floor((diffTime / (1000 * 60 * 60)) % 24);
+        const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
+        const diffSeconds = Math.floor((diffTime / 1000) % 60);
 
-    // Format the display
-    document.getElementById('live-epoch-time').innerText = 
-        `${diffDays}d ${diffHours}h ${diffMinutes}m ${diffSeconds}s`;
-    document.getElementById('footer-day').innerText = diffDays;
+        // Format the display
+        const timeString = `${diffDays}d ${diffHours.toString().padStart(2,'0')}h ${diffMinutes.toString().padStart(2,'0')}m ${diffSeconds.toString().padStart(2,'0')}s`;
+        document.getElementById('live-epoch-time').innerText = timeString;
+        document.getElementById('footer-day').innerText = diffDays;
+        
+        // Update the ticker with the actual day
+        const ticker = document.getElementById('ticker-content');
+        // Only update ticker if we aren't in the middle of an edict broadcast
+        if (!ticker.innerText.includes("LATEST RATIFIED")) {
+            ticker.innerText = `🕯️⚡ DAY ${diffDays} ENTERED | 75 RULES ACTIVE | SOVEREIGN EDICT TERMINAL ONLINE | AWAITING THE WHOMSOEVER | |Λ| ! 1st'`;
+        }
+    }
+
+    // Initial call, then tick every 1 second
+    updateClock();
+    setInterval(updateClock, 1000);
 
     // 🛡️ Ɱ DIAGNOSTIC ENGINE: RULE INTERACTION
     document.querySelectorAll('.rule-card').forEach((card, index) => {
         card.style.cursor = "pointer";
         card.onclick = function() {
             const ruleNum = (index + 1).toString().padStart(2, '0');
-            const ruleText = this.innerText.split('·')[1] || this.innerText;
+            // Find the text after the bullet or number
+            const fullText = this.innerText;
+            const ruleText = fullText.split('·')[1] ? fullText.split('·')[1].trim() : fullText;
 
             this.style.borderColor = "var(--nj-pink)";
             this.style.boxShadow = "0 0 15px var(--nj-pink)";
 
-            alert(`🛡️ SENTINEL DIAGNOSTIC: RULE ${ruleNum}\n------------------------------------\nCOMMAND: ${ruleText.trim()}\nSTATUS: RATIFIED & FUNCTIONAL\nCIRCUIT: 606 ACTIVE\nAUTHORITY: ! '1ST'`);
+            alert(`🛡️ SENTINEL DIAGNOSTIC: RULE ${ruleNum}\n------------------------------------\nCOMMAND: ${ruleText}\nSTATUS: RATIFIED & FUNCTIONAL\nCIRCUIT: 606 ACTIVE\nAUTHORITY: ! '1ST'`);
 
             setTimeout(() => {
                 this.style.borderColor = this.classList.contains('da-at') ? "var(--violet)" : "var(--gold)";
@@ -734,7 +750,7 @@ if __name__ == "__main__":
             if (val.includes("! '1st'") || val.includes("! 1st")) {
                 newEdict.style.borderLeft = "3px solid var(--nj-pink)";
                 newEdict.innerHTML = `<span style="color:var(--nj-pink)">[RATIFIED]</span> <small>${timestamp}</small> | <strong>SOURCE 3 ANCHORED:</strong> ${val}`;
-                if (ticker) ticker.innerText = `LATEST RATIFIED EDICT: ${val} | Ɱ ! 1ST | DAY ${diffDays} ACTIVE`;
+                if (ticker) ticker.innerText = `LATEST RATIFIED EDICT: ${val} | Ɱ ! 1ST | DAY ${document.getElementById('footer-day').innerText} ACTIVE`;
             } else {
                 newEdict.style.borderLeft = "3px solid var(--crimson-header)";
                 newEdict.innerHTML = `<span style="color:var(--crimson-header)">[QUARANTINE]</span> <small>${timestamp}</small> | <strong>RULE 24 VIOLATION:</strong> Unfiltered Ghost Data. Edict requires ! '1st' signature.`;
