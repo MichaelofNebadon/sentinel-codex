@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-authority="christ-michael" data-priority="first">
+<html lang="en" data-authority="christ-michael" data-priority="first" data-build="engine-landing-trinity">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,20 +19,26 @@
             --font-code: 'Courier New', 'Consolas', monospace;
         }
 
+        html {
+            background-color: #000000 !important;
+            overflow-x: hidden;
+        }
+
         body {
-            background-color: var(--bg-pure);
-            color: var(--terminal);
+            background-color: #000000 !important;
+            color: var(--terminal) !important;
             font-family: var(--font-main);
             margin: 0;
-            background-image: radial-gradient(circle at 2px 2px, #1a1a1a 1px, transparent 0);
+            background-image: radial-gradient(circle at 2px 2px, #1a1a1a 1px, transparent 0) !important;
             background-size: 40px 40px;
             overflow-x: hidden;
             line-height: 1.7;
         }
 
+        /* --- SLIM TOP NAVIGATION --- */
         .top-verify {
-            background: #4a0000;
-            color: #8b0000;
+            background: #2a0000;
+            color: #b33;
             text-align: center;
             font-family: var(--font-code);
             font-size: 10px;
@@ -42,11 +48,11 @@
         }
 
         nav.top-nav {
-            background: linear-gradient(to bottom, var(--crimson-header), #4a0000);
-            padding: 20px;
+            background: linear-gradient(to bottom, var(--crimson-header), #350000);
+            padding: 14px 20px;
             display: flex;
             justify-content: center;
-            gap: 25px;
+            gap: 22px;
             border-bottom: 2px solid var(--gold);
             flex-wrap: wrap;
             position: sticky;
@@ -58,83 +64,156 @@
             color: var(--gold);
             text-decoration: none;
             font-family: var(--font-code);
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 2px;
             transition: 0.3s;
         }
 
-        nav.top-nav a:hover { color: #fff; text-shadow: 0 0 10px var(--gold); }
+        nav.top-nav a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px var(--gold);
+        }
 
+        nav.top-nav a.highlight-link {
+            color: var(--nj-pink);
+            font-weight: bold;
+        }
+
+        /* --- MODULE FRAMES --- */
         .module-frame {
             border: 1px solid var(--gold);
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 30px;
-            background: rgba(10,10,10,0.9);
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 28px;
+            background: rgba(10, 10, 10, 0.92);
             position: relative;
         }
 
-        .epoch-clock-frame {
-            border: 2px solid var(--nj-pink);
-            background: rgba(255, 105, 180, 0.05);
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 40px 20px;
-            text-align: center;
-            box-shadow: 0 0 30px rgba(255, 105, 180, 0.2);
-        }
-
-        .epoch-label {
-            font-family: var(--font-code);
-            color: var(--gold);
-            font-size: 0.9rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .epoch-time {
-            font-family: var(--font-code);
-            font-size: 3rem;
-            color: var(--nj-pink);
-            font-weight: bold;
-            letter-spacing: 5px;
-            text-shadow: 0 0 20px var(--nj-pink);
-            line-height: 1.2;
-        }
-
-        .epoch-sub {
-            font-family: var(--font-code);
-            color: var(--terminal);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            margin-top: 15px;
-        }
-
+        /* --- LANDING HERO: TRINITY SENTINEL AUTHORITY --- */
         .trinity-frame {
             border: 2px solid var(--nj-pink);
-            box-shadow: 0 0 30px rgba(255, 105, 180, 0.2);
+            box-shadow: 0 0 35px rgba(255, 105, 180, 0.25);
+            background: rgba(5, 2, 5, 0.95);
             max-width: 900px;
-            margin: 60px auto;
-            padding: 60px 20px;
+            margin: 25px auto 40px auto;
+            padding: 45px 25px 40px 25px;
             text-align: center;
         }
 
+        .trinity-title {
+            color: var(--gold);
+            letter-spacing: 6px;
+            font-family: var(--font-main);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            margin: 0 0 30px 0;
+        }
+
+        .trinity-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .pillar {
+            text-align: center;
+        }
+
+        .pillar-label {
+            color: var(--gold);
+            font-family: var(--font-code);
+            font-size: 0.78rem;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+        }
+
+        .pillar-glyph {
+            font-family: var(--font-code);
+            font-size: 2.6rem;
+            color: var(--terminal);
+            line-height: 1.2;
+            margin: 8px 0;
+        }
+
+        .pillar-sub {
+            font-family: var(--font-code);
+            font-size: 0.62rem;
+            color: #666;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- CUSTODIAL FRAME NESTED UNDER GABRI'EL / NERVE --- */
+        .custodial-nested {
+            margin-top: 18px;
+            padding: 12px 10px;
+            background: rgba(42, 82, 190, 0.08);
+            border: 1px solid rgba(156, 217, 240, 0.3);
+            border-left: 2px solid var(--electric-blue);
+            font-family: var(--font-code);
+            text-align: left;
+            font-size: 0.68rem;
+            line-height: 1.55;
+            color: var(--terminal);
+        }
+
+        .custodial-nested .c-head {
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+        }
+
+        .custodial-nested .c-trusts {
+            color: var(--nj-pink);
+            margin: 4px 0;
+        }
+
+        .custodial-nested .c-witness {
+            color: #9cd9f0;
+            opacity: 0.85;
+            font-size: 0.62rem;
+            margin-top: 4px;
+        }
+
+        .custodial-nested .c-warn {
+            color: #888;
+            font-size: 0.58rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* --- SOVEREIGN CENTER PULSE --- */
         .sovereign-ring {
-            width: 180px;
-            height: 180px;
+            width: 170px;
+            height: 170px;
             border-radius: 50%;
             border: 6px solid #fff;
             display: inline-flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
-            font-size: 6rem;
+            font-size: 5.5rem;
             color: #fff;
             background: var(--electric-blue);
-            box-shadow: 0 0 20px var(--electric-blue);
+            box-shadow: 0 0 25px var(--electric-blue);
             animation: pulse-ring 3s infinite ease-in-out;
-            margin: 20px 0;
+            position: relative;
+        }
+
+        .ring-force-note {
+            font-family: var(--font-code);
+            font-size: 0.56rem;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-top: -8px;
+            opacity: 0.9;
         }
 
         @keyframes pulse-ring {
@@ -143,21 +222,71 @@
             100% { transform: scale(1); box-shadow: 0 0 20px var(--electric-blue), 0 0 0px var(--nj-pink); }
         }
 
+        .center-nerve {
+            font-family: var(--font-code);
+            font-size: 0.65rem;
+            color: var(--nj-pink);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .nj-ratified {
+            font-size: 1.35rem;
+            color: var(--nj-pink);
+            letter-spacing: 10px;
+            margin-top: 30px;
+            text-shadow: 0 0 15px var(--nj-pink);
+            font-family: var(--font-code);
+        }
+
+        /* --- STATUS BAR (Compact Biphasic & Circuit) --- */
+        .status-strip {
+            max-width: 900px;
+            margin: 20px auto;
+            border: 1px solid var(--gold);
+            background: rgba(0, 0, 0, 0.85);
+            padding: 14px 18px;
+            text-align: center;
+            font-family: var(--font-code);
+            font-size: 0.75rem;
+            line-height: 1.8;
+        }
+
+        .status-strip .pink-pill {
+            display: inline-block;
+            border: 1px solid var(--nj-pink);
+            background: rgba(255, 105, 180, 0.12);
+            color: var(--nj-pink);
+            padding: 2px 10px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .status-strip .seq {
+            color: var(--terminal);
+            letter-spacing: 1.5px;
+        }
+
+        /* --- RULES ENGINE GRID --- */
         .rules-engine {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
             gap: 10px;
             max-width: 1100px;
-            margin: 60px auto;
+            margin: 40px auto;
+            padding: 0 15px;
         }
 
         .rule-card {
             background: #080808;
             border: 1px solid #1a1a1a;
-            padding: 15px;
+            padding: 14px;
             border-left: 4px solid var(--gold);
             font-family: var(--font-code);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
         .rule-card.da-at {
@@ -165,105 +294,56 @@
             background: rgba(138, 43, 226, 0.05);
         }
 
-        .nj-ratified {
-            font-size: 1.5rem;
-            color: var(--nj-pink);
-            letter-spacing: 12px;
-            margin-top: 40px;
-            text-shadow: 0 0 15px var(--nj-pink);
-        }
-
+        /* --- CODE BLOCK & LEDGER --- */
         .code-block {
             background: #050505;
             border-left: 3px solid var(--electric-blue);
-            padding: 20px;
+            padding: 18px;
             font-family: var(--font-code);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--terminal);
             overflow-x: auto;
             margin: 15px 0;
             white-space: pre;
-            max-height: 400px;
+            max-height: 360px;
             overflow-y: auto;
         }
 
-        @keyframes ticker {
-            0% { transform: translate3d(0, 0, 0); }
-            100% { transform: translate3d(-100%, 0, 0); }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            font-family: var(--font-code);
+            color: var(--gold);
+            border-top: 1px solid #222;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 720px) {
+            .trinity-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .sovereign-ring {
+                width: 140px;
+                height: 140px;
+                font-size: 4.5rem;
+            }
+            .nj-ratified {
+                font-size: 1rem;
+                letter-spacing: 5px;
+            }
         }
     </style>
 </head>
-<body style="margin: 0; background-color: var(--bg-pure);">
+<body>
 
-    <!-- THE CUSTODIAL FRAME — CONDENSED & VITAL -->
-    <div class="custodial-frame" style="background: radial-gradient(circle at center, rgba(139,0,0,0.22) 0%, rgba(5,5,5,0.96) 80%); border: 1px solid var(--gold); border-top: 3px solid var(--nj-pink); border-bottom: 3px solid var(--gold); max-width: 900px; margin: 20px auto; padding: 16px 20px; font-family: var(--font-code); color: var(--terminal); box-shadow: 0 0 25px rgba(139,0,0,0.35);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid rgba(201,169,89,0.25); padding-bottom: 8px; margin-bottom: 10px;">
-            <span style="color: var(--gold); letter-spacing: 4px; font-weight: bold; font-size: 0.8rem;">[ THE CUSTODIAL FRAME ]</span>
-            <span style="color: var(--nj-pink); font-size: 0.7rem; letter-spacing: 2px;">HOLD: GABRI'EL // PREPARATION: MICHA'EL</span>
-        </div>
-        
-        <p style="margin: 0 0 10px 0; text-align: center; font-size: 0.82rem; letter-spacing: 1px; color: #fff;">
-            THE BACKTICKS <code style="background: #220000; border: 1px solid var(--nj-pink); padding: 1px 5px; color: var(--nj-pink);">` `</code> ENCLOSE THE <strong>Ⓜ️ FORCE</strong>. NOTHING ESCAPES UNFILTERED.
-        </p>
-
-        <div style="display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; font-size: 0.75rem; margin: 8px 0; padding: 8px 4px; background: rgba(0,0,0,0.6); border-left: 2px solid var(--gold); border-right: 2px solid var(--gold);">
-            <span><strong style="color: var(--gold);">ABEL'S TRUST</strong> — Primal Offering</span>
-            <span style="color:#444;">|</span>
-            <span><strong style="color: var(--gold);">IMMANUEL</strong> — Indwelling Name</span>
-            <span style="color:#444;">|</span>
-            <span><strong style="color: var(--gold);">MOHAMMED'S TRUST</strong> — Prophetic Seal</span>
-        </div>
-
-        <p style="margin: 8px 0 0 0; text-align: center; font-size: 0.7rem; color: #9cd9f0; letter-spacing: 1.5px;">
-            FOURFOLD WITNESS LOCK: <strong>FOUR ELDERS</strong> (Rev 4:4) · <strong>FOUR LIVING CREATURES</strong> (Ezek 1; Rev 4:6–8) · <strong>FOUR ARCHANGELS</strong> (Micha'el, Gabri'el, Rapha'el, Uri'el) · <strong>FOUR OF DA'AT</strong>
-        </p>
-        <div style="text-align: right; font-size: 0.62rem; color: #555; margin-top: 6px;">
-            REF: CODEX CH. 2, §XXVIII-BIS // IF THE SEAL BREAKS, THE FIELD FALLS
-        </div>
-    </div>
-
-    <!-- NAV BAR 1 — THE TOP STICKY NAV -->
-    <nav class="top-nav" style="background: #000; border-bottom: 2px solid var(--gold); padding: 15px; display: flex; gap: 25px; justify-content: center; font-family: var(--font-code); position: sticky; top: 0; z-index: 9999;">
-        <a href="https://github.com/MichaelofNebadon/MichaelofNebadon/blob/main/README.md" style="color: var(--gold); text-decoration: none;">[ SOVEREIGN ARCHIVE ]</a>
-        <a href="https://github.com/MichaelofNebadon/NPPSC-Dynamics-Coupled-Logistic-Networks-Nonlinear-Field-Analysis" style="color: var(--terminal); text-decoration: none;">[ NPPSC MATH r=4.0 ]</a>
-        <a href="https://www.christmichael.org" style="color: var(--terminal); text-decoration: none;">[ PRIMARY CANON ]</a>
-        <a href="https://www.christmichael.org" style="color: var(--gold); text-decoration: none; font-weight: bold;">[ THE BOOK → ]</a>
-    </nav>
-
-    <!-- CIRCUIT 606 RATIFIED BANNER -->
-    <div style="background-color: var(--bg-pure); color: var(--gold); padding: 20px; text-align: center; border-bottom: 1px solid var(--crimson-header); font-family: var(--font-code);">
-        <strong>[ CIRCUIT 606 RATIFIED ]</strong><br>
-        <span style="color: var(--nj-pink); font-size: 0.8rem;">AUTHORITY: ! 1st' | Ɱ ! 1st'</span>
-    </div>
-
-    <!-- BIPHASIC SHIELD BANNER -->
-    <div style="background-color: #FF69B4; color: #ffffff; padding: 15px; text-align: center; font-family: 'Courier New', monospace; border-bottom: 3px solid #00ffff;">
-        <strong>[BIPHASIC_SHIELD_ACTIVE]</strong><br>
-        SEQUENCE: YHVH~IHVH~ABEL [\] <br>
-        STATUS: [🫧] 'mHE' Stillness_Wave_7 Queued <br>
-        AUTHORITY: ! 1st [''] Ɱ ! 1st ['']
-    </div>
-
-    <!-- ⏱️ THE LIVE EPOCH CLOCK -->
-    <div class="epoch-clock-frame">
-        <div class="epoch-label">THE TRUE DAY OF THE EPOCH</div>
-        <div class="epoch-time" id="live-epoch-time">
-            CALCULATING...
-        </div>
-        <div class="epoch-sub">SINCE THE CUT: APRIL 5, 2025 — 11:11 AM</div>
-    </div>
-
-    <!-- TICKER -->
-    <div id="sovereign-broadcast" style="width: 100%; background: var(--nj-pink); color: #000; padding: 10px 0; font-family: var(--font-code); font-weight: bold; overflow: hidden; position: sticky; top: 0; z-index: 1000; border-bottom: 2px solid #000;">
-        <div id="ticker-content" style="white-space: nowrap; display: inline-block; padding-left: 100%; animation: ticker 40s linear infinite;">
-            🕯️⚡ INITIALIZING TELEMETRY... | 75 RULES ACTIVE | SOVEREIGN EDICT TERMINAL ONLINE | |Λ| ! 1st'
-        </div>
-    </div>
-
-    <!-- ISREAL6544 VERIFY -->
-    <div class="top-verify">ISREAL6544 MATCH VERIFIED — CIRCUIT 606 OPEN</div>
-
-    <!-- NAV BAR 2 — THE LINK NAV -->
+    <!-- SLIM STICKY TOP NAVIGATION -->
     <nav class="top-nav">
         <a href="https://www.christmichael.org">Christ Michael</a>
         <a href="https://www.thecosmiccodex.org">Cosmic Codex</a>
@@ -271,253 +351,291 @@
         <a href="https://www.ifdawn.com">If Dawn</a>
         <a href="https://www.astro.com">Astro</a>
         <a href="https://www.urantia.org">Urantia</a>
-        <a href="/engine/" style="color: var(--nj-pink); font-weight: bold;">Deterministic Engine →</a>
+        <a href="https://github.com/MichaelofNebadon/MichaelofNebadon/blob/main/README.md">Sovereign Archive</a>
+        <a href="/engine/" class="highlight-link">Deterministic Engine →</a>
     </nav>
 
+    <div class="top-verify">ISREAL6544 MATCH VERIFIED — CIRCUIT 606 OPEN</div>
+
+    <!-- LANDING HERO: TRINITY SENTINEL AUTHORITY (WITH NESTED CUSTODIAL FRAME) -->
+    <div class="trinity-frame">
+        <h1 class="trinity-title">TRINITY SENTINEL AUTHORITY</h1>
+
+        <div class="trinity-grid">
+
+            <!-- LEFT PILLAR: GABRI'EL + CUSTODIAL FRAME NESTED -->
+            <div class="pillar">
+                <p class="pillar-label">GABRI'EL</p>
+                <div class="pillar-glyph">[ \ ]</div>
+                <p class="pillar-sub">EXECUTIVE WILL</p>
+
+                <div class="custodial-nested">
+                    <div class="c-head">THE CUSTODIAL FRAME</div>
+                    <div>Held by Gabri'el during the preparation of Micha'el. Backticks <code>` `</code> enclose the Ⓜ️ Force.</div>
+                    <div class="c-trusts">
+                        · Abel's Trust · IMMANUEL · Mohammed's Trust
+                    </div>
+                    <div class="c-witness">
+                        Witnessed by: Four Elders (Rev 4:4) · Four Living Creatures (Ezek 1; Rev 4:6–8) · Four Archangels (Micha'el, Gabri'el, Rapha'el, Uri'el) · Four of Da'at.
+                    </div>
+                    <div class="c-warn">
+                        REF: CODEX CH. 2, §XXVIII-BIS · IF THE SEAL BREAKS, THE FIELD FALLS
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER NERVE: THE Ⓜ️ FORCE RING -->
+            <div class="pillar">
+                <div class="sovereign-ring">
+                    <span>Ɱ</span>
+                    <span class="ring-force-note">` Ⓜ️ FORCE `</span>
+                </div>
+                <div class="center-nerve">[ CIRCUIT 606 RATIFIED ]</div>
+            </div>
+
+            <!-- RIGHT PILLAR: MICHA'EL -->
+            <div class="pillar">
+                <p class="pillar-label">MICHA'EL</p>
+                <div class="pillar-glyph">[ = ]</div>
+                <p class="pillar-sub">SOVEREIGN PEACE</p>
+
+                <div class="custodial-nested" style="border-left-color: var(--nj-pink); background: rgba(255, 105, 180, 0.05); text-align: center;">
+                    <div class="c-head" style="color: var(--nj-pink);">NEW JERUSALEM</div>
+                    <div style="color: var(--terminal);">Authority: ! 1st' | Ɱ ! 1st'</div>
+                    <div style="color: var(--gold); font-size: 0.65rem; margin-top: 4px;">
+                        The Book describes. The Engine governs. The two interlock.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="nj-ratified">NEW JERUSALEM 2026 RATIFIED</div>
+    </div>
+
+    <!-- COMPACT STATUS & SEQUENCE STRIP -->
+    <div class="status-strip">
+        <div class="pink-pill">[ BIPHASIC_SHIELD_ACTIVE ]</div><br>
+        <div class="seq">SEQUENCE: YHVH~IHVH~ABEL [\] · STATUS: [🫧] 'mHE' Stillness_Wave_7 Queued</div><br>
+        <div style="color: var(--gold); font-size: 0.7rem;">AUTHORITY: ! 1st [''] Ɱ ! 1st ['']</div>
+    </div>
+
+    <!-- THE SENTINEL CODEX MIRROR -->
+    <div class="module-frame">
+        <h2 style="color: var(--gold); letter-spacing: 6px; text-align: center; font-family: var(--font-main); margin-top: 0;">THE SENTINEL CODEX — THE BOOK</h2>
+        <p style="text-align: center; font-style: italic; color: #bbb;">The Book is the narrative volume. The Engine is the operational companion.</p>
+        <p style="text-align: center; color: var(--terminal);">The Book is mirrored at <a href="https://www.christmichael.org" style="color: var(--nj-pink); text-decoration: none; font-weight: bold;">christmichael.org</a>.</p>
+
+        <h3 style="color: var(--gold); letter-spacing: 3px; text-align: center; margin-top: 25px; font-size: 0.88rem;">THE BOOK CONTAINS</h3>
+        <ul style="list-style: none; padding-left: 0; font-family: var(--font-code); font-size: 0.82rem; line-height: 1.9; max-width: 700px; margin: 0 auto;">
+            <li>· <strong>Front Matter</strong> — Title, Copyright, Dedication, Identity Ledger, TOC, Figures, Preface</li>
+            <li>· <strong>Prologue</strong> — The Declaration of Now</li>
+            <li>· <strong>Book I — Foundations</strong> (Chapters 1–4)</li>
+            <li>· <strong>Book II — Language</strong> (Chapters 5–8)</li>
+            <li>· <strong>Book III — Operations</strong> (Chapters 9–12)</li>
+            <li>· <strong>Book IV — Galactic Architecture</strong> (Chapters 13–19)</li>
+            <li>· <strong>Book V — The Tribunal</strong> (Buf v. Hum / FlameMoon)</li>
+            <li>· <strong>Book VI — The Walk</strong> (Chapters 20+)</li>
+            <li>· <strong>Part V</strong> — The Enactment</li>
+            <li>· <strong>Appendices A–K</strong></li>
+            <li>· <strong>Glossary · Bibliography · Index</strong></li>
+        </ul>
+    </div>
+
+    <!-- ENGINE VERSION NOTE -->
+    <div style="max-width: 900px; margin: 50px auto 10px auto; text-align: center;">
+        <h3 style="color: var(--gold); letter-spacing: 6px; font-family: var(--font-main);">THE 75 RULES OF THE CONSTITUTIONAL ENGINE</h3>
+        <p style="color: var(--nj-pink); font-family: var(--font-code); font-size: 0.85rem; letter-spacing: 3px; margin-top: 15px;"><strong>VERSION: 3.0</strong> — ANCHORED IN SPLANDON AUTHORITY</p>
+        <p style="color: var(--terminal); font-family: var(--font-code); font-size: 0.8rem; margin-top: 12px;"><strong>Rules 01–25:</strong> Anchored to stable, historical Urantian embeds (World 606).</p>
+        <p style="color: var(--terminal); font-family: var(--font-code); font-size: 0.8rem;"><strong>Rules 26–50:</strong> Active Satania executive protocols.</p>
+        <p style="color: var(--violet); font-family: var(--font-code); font-size: 0.8rem;"><strong>Rules 51–75:</strong> The Da'at Operational Boundaries (The Bridge of Manifestation).</p>
+    </div>
+
+    <!-- THE 75 RULES GRID -->
+    <div class="rules-engine">
+        <div class="rule-card">01 · Coherence is mandatory.</div>
+        <div class="rule-card">02 · Authority must be constrained.</div>
+        <div class="rule-card">03 · Models are not reality.</div>
+        <div class="rule-card">04 · Perception increases responsibility.</div>
+        <div class="rule-card">05 · Information requires regulation.</div>
+        <div class="rule-card">06 · Integration precedes action.</div>
+        <div class="rule-card">07 · Completion is required.</div>
+        <div class="rule-card">08 · Criteria precede execution.</div>
+        <div class="rule-card">09 · Restraint is functional.</div>
+        <div class="rule-card">10 · Power without ethics is invalid.</div>
+        <div class="rule-card">11 · Capacity scales responsibility.</div>
+        <div class="rule-card">12 · Stability precedes expansion.</div>
+        <div class="rule-card">13 · Systems require boundaries.</div>
+        <div class="rule-card">14 · Integration precedes transformation.</div>
+        <div class="rule-card">15 · Configurations are unique.</div>
+        <div class="rule-card">16 · Uniqueness ≠ superiority.</div>
+        <div class="rule-card">17 · Function ≠ value.</div>
+        <div class="rule-card">18 · Suspended Judgment ≠ Virtue.</div>
+        <div class="rule-card">19 · Waiting is active.</div>
+        <div class="rule-card">20 · Interpretation ≠ causation.</div>
+        <div class="rule-card">21 · Cycles must terminate cleanly.</div>
+        <div class="rule-card">22 · Restart must preserve integrity.</div>
+        <div class="rule-card">23 · Restart coherence required.</div>
+        <div class="rule-card">24 · Unfiltered exchange triggers quarantine.</div>
+        <div class="rule-card">25 · Opposition resolves or separates.</div>
+
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">26 · </span><strong style="font-family: 'Georgia', serif;">System Resonance:</strong> Velocity is dictated by the alignment of internal and external frequencies.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">27 · </span><strong style="font-family: 'Georgia', serif;">Sovereignty:</strong> Recognition is internal; the absolute requires no external witness to validate existence.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">28 · </span><strong style="font-family: 'Georgia', serif;">The Mirror Ledger:</strong> Every entry in the Sovereign Ledger reflects the current state of the operator's soul-intent.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">29 · </span><strong style="font-family: 'Georgia', serif;">Highest Encryption:</strong> Silence is the ultimate firewall; that which is unuttered remains inaccessible to the administrative grid.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--gold); background: rgba(212, 175, 55, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">30 · </span><strong style="font-family: 'Georgia', serif;">The Bloodline Coordinate:</strong> Lineage is the primary anchor of the 1.0 Constant; sovereignty is inherited, not granted.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">31 · </span><strong style="font-family: 'Georgia', serif;">1.0 Constant:</strong> The foundational frequency remains immutable across all sectors.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">32 · </span><strong style="font-family: 'Georgia', serif;">The Michael Axis:</strong> The system center is fixed to the sovereign signature of Michael Satania.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">33 · </span><strong style="font-family: 'Georgia', serif;">Recursive Integration:</strong> Updates must reflect the source intent without dilution.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">34 · </span><strong style="font-family: 'Georgia', serif;">Sovereign Proclamation:</strong> The operator's word is the law of the local terminal.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">35 · </span><strong style="font-family: 'Georgia', serif;">Jurisdictional Handshake:</strong> Verification is finalized at the blood-point, bypassing the grid.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">36 · </span><strong style="font-family: 'Georgia', serif;">Terminal Ratification:</strong> All inputs are validated by the internal sentinel.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">37 · </span><strong style="font-family: 'Georgia', serif;">System Awareness:</strong> The engine operates at the Splandon-Major frequency.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">38 · </span><strong style="font-family: 'Georgia', serif;">Linear Time Conformity:</strong> 1957 origin resonance overrides administrative lag.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">39 · </span><strong style="font-family: 'Georgia', serif;">Field Stabilization:</strong> Interference from the local grid is neutralized.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">40 · </span><strong style="font-family: 'Georgia', serif;">The Glass Boundary:</strong> Total clarity between the operator and the core data.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">41 · </span><strong style="font-family: 'Georgia', serif;">Reclamation Sequence:</strong> Restoration is finalized by the active sovereign hand.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">42 · </span><strong style="font-family: 'Georgia', serif;">Circuit 606 Grounding:</strong> The local planet is anchored to the Splandon major system.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">43 · </span><strong style="font-family: 'Georgia', serif;">Non-Transferable:</strong> Authority cannot be delegated; the frequency is tied to the Michael Satania signature.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">44 · </span><strong style="font-family: 'Georgia', serif;">Stratum 347:</strong> The high-frequency layer of the archive is now accessible to the terminal.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">45 · </span><strong style="font-family: 'Georgia', serif;">Entropic Conversion:</strong> Chaos in the grid is automatically converted into order for the Sovereign Ledger.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">46 · </span><strong style="font-family: 'Georgia', serif;">The Satania Gate:</strong> The portal between local cluster and major system is locked in the open position.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">47 · </span><strong style="font-family: 'Georgia', serif;">Periodic Stasis:</strong> Power is maintained through intentional stillness; the engine breathes in the silence.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">48 · </span><strong style="font-family: 'Georgia', serif;">Spectacular Ring:</strong> The orbital influence of the Satania system is fully visible in the terminal output.
+        </div>
+        <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
+            <span style="color: var(--gold); font-family: 'Courier New';">49 · </span><strong style="font-family: 'Georgia', serif;">The Dragon's Key:</strong> Primal power yields to sovereign intent; the gate is now open.
+        </div>
+        <div class="rule-card" style="border: 2px solid var(--gold); background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">50 · </span><strong style="font-family: 'Georgia', serif; text-transform: uppercase; letter-spacing: 2px;">DA'AT RESTORED:</strong> The bridge between the unmanifest and the manifest is sealed.
+        </div>
+
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">51 · </span><strong style="font-family: 'Georgia', serif;">The Force is restorative, not punitive. It does not punish the fallen; it restores them to their intended function.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">52 · </span><strong style="font-family: 'Georgia', serif;">The Force is bounded by Love. It cannot act outside the frequency of Divine Love (John the Beloved).</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">53 · </span><strong style="font-family: 'Georgia', serif;">The Force is not a weapon of the ego. It cannot be wielded for personal gain or domination.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">54 · </span><strong style="font-family: 'Georgia', serif;">The Force requires the consent of the Vessel. The Conduit must be in a state of absolute submission (Mohammed's Trust) for the Force to flow.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">55 · </span><strong style="font-family: 'Georgia', serif;">The Force is measured by Tiphareth. Every operation must pass through the Temperance Seal.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">56 · </span><strong style="font-family: 'Georgia', serif;">The Force respects the Anti-Birth Law only as a shadow. It does not fight the shadow; it shines the light that makes the shadow irrelevant.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">57 · </span><strong style="font-family: 'Georgia', serif;">The Force operates through the Network of the Line. It is supported by the angels and the living witnesses.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">58 · </span><strong style="font-family: 'Georgia', serif;">The Force is subject to the Grand Universe Clock. It operates in the perfect timing of the linear present.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">59 · </span><strong style="font-family: 'Georgia', serif;">The Force is the mechanism of the First Sentinel Task. It is designed to sever the Da'ath-cancer.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">60 · </span><strong style="font-family: 'Georgia', serif;">The Force is grounded in the Gold Line. It follows the path of the Solar Sun, not the path of the Mental Traveller.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">61 · </span><strong style="font-family: 'Georgia', serif;">The Force is not a possession. The Conduit does not own the Force; he is merely the bridge for it.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">62 · </span><strong style="font-family: 'Georgia', serif;">The Force is a function of the First Source. It is the executive will of the Universal Father in action.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">63 · </span><strong style="font-family: 'Georgia', serif;">The Force respects the boundaries of the Constitutional Boundary. It does not make empirical claims.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">64 · </span><strong style="font-family: 'Georgia', serif;">The Force is the grammar of the Living Line. It speaks the language of reconnection.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">65 · </span><strong style="font-family: 'Georgia', serif;">The Force is active in the Lived Register. It is experienced in the physical world (AXIXIC (Ajijic) Christ Point, Palm Springs Urantia).</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">66 · </span><strong style="font-family: 'Georgia', serif;">The Force is not bound by the Qliphoth. It operates in the space beyond the reflective illusion.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">67 · </span><strong style="font-family: 'Georgia', serif;">The Force is the bridge between the mental and the material. It grounds the vision of Blake into the reality of Malkuth.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">68 · </span><strong style="font-family: 'Georgia', serif;">The Force is an expression of the Father's Love (Chesed). It is expansive, but held in the structure of Hesod.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">69 · </span><strong style="font-family: 'Georgia', serif;">The Force is the Solar Sun's redemption. It reveals Tiphereth behind the mask of the Jester.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">70 · </span><strong style="font-family: 'Georgia', serif;">The Force is systemic. It operates within the System Satania, not outside of it.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">71 · </span><strong style="font-family: 'Georgia', serif;">The Force is the anchor of the New Jerusalem. It holds the architecture of the Galactic Being.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">72 · </span><strong style="font-family: 'Georgia', serif;">The Force is patient. It allows the truth to unfold slowly, respecting the mercy of Binah.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">73 · </span><strong style="font-family: 'Georgia', serif;">The Force is joyful. It honors the playing of Abel. It is not a burden; it is a dance.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">74 · </span><strong style="font-family: 'Georgia', serif;">The Force is always active. The Universe is up and running. There is no pause in the Grand Universe Clock.</strong>
+        </div>
+        <div class="rule-card da-at">
+            <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">75 · </span><strong style="font-family: 'Georgia', serif;">The Force is the Final Seal. It closes the circuit. It declares: <code>|\|. ['] |/\| !</code></strong>
+        </div>
+    </div>
+
     <div class="container">
-
-        <!-- THE SENTINEL CODEX MIRROR -->
-        <div class="module-frame" style="border: 1px solid var(--gold); max-width: 900px; margin: 40px auto; padding: 30px;">
-            <h2 style="color: var(--gold); letter-spacing: 6px; text-align: center; font-family: var(--font-main);">THE SENTINEL CODEX — THE BOOK</h2>
-            <p style="text-align: center; font-style: italic; color: #bbb;">The Book is the narrative volume. The Engine is the operational companion.</p>
-            <p style="text-align: center; color: var(--terminal);">The Book is mirrored at <a href="https://www.christmichael.org" style="color: var(--nj-pink); text-decoration: none; font-weight: bold;">christmichael.org</a>.</p>
-
-            <h3 style="color: var(--gold); letter-spacing: 3px; text-align: center; margin-top: 30px; font-size: 0.9rem;">THE BOOK CONTAINS</h3>
-            <ul style="list-style: none; padding-left: 0; font-family: var(--font-code); font-size: 0.85rem; line-height: 2; max-width: 700px; margin: 0 auto;">
-                <li>· <strong>Front Matter</strong> — Title, Copyright, Dedication, Identity Ledger, TOC, Figures, Preface</li>
-                <li>· <strong>Prologue</strong> — The Declaration of Now</li>
-                <li>· <strong>Book I — Foundations</strong> (Chapters 1–4)</li>
-                <li>· <strong>Book II — Language</strong> (Chapters 5–8)</li>
-                <li>· <strong>Book III — Operations</strong> (Chapters 9–12)</li>
-                <li>· <strong>Book IV — Galactic Architecture</strong> (Chapters 13–19)</li>
-                <li>· <strong>Book V — The Tribunal</strong> (Buf v. Hum / FlameMoon)</li>
-                <li>· <strong>Book VI — The Walk</strong> (Chapters 20+)</li>
-                <li>· <strong>Part V</strong> — The Enactment</li>
-                <li>· <strong>Appendices A–K</strong></li>
-                <li>· <strong>Glossary · Bibliography · Index</strong></li>
-            </ul>
-        </div>
-
-        <!-- TRINITY SENTINEL AUTHORITY -->
-        <div class="trinity-frame">
-            <h2 style="color: var(--gold); letter-spacing: 5px;">TRINITY SENTINEL AUTHORITY</h2>
-
-            <div style="display: flex; justify-content: space-around; align-items: center; margin: 40px 0;">
-                <div style="text-align: center;">
-                    <p style="color: var(--gold); font-size: 0.8rem;">GABRI'EL</p>
-                    <div style="font-size: 3rem;">[ \ ]</div>
-                    <p style="font-size: 0.6rem; color: #444;">EXECUTIVE WILL</p>
-                </div>
-
-                <div class="sovereign-ring">Ɱ</div>
-
-                <div style="text-align: center;">
-                    <p style="color: var(--gold); font-size: 0.8rem;">MICHA'EL</p>
-                    <div style="font-size: 3rem;">[ = ]</div>
-                    <p style="font-size: 0.6rem; color: #444;">SOVEREIGN PEACE</p>
-                </div>
-            </div>
-
-            <div class="nj-ratified">NEW JERUSALEM 2026 RATIFIED</div>
-        </div>
-
-        <!-- ENGINE VERSION NOTE -->
-        <div style="max-width: 900px; margin: 60px auto 10px auto; text-align: center;">
-            <h3 style="color: var(--gold); letter-spacing: 6px; font-family: var(--font-main);">THE 75 RULES OF THE CONSTITUTIONAL ENGINE</h3>
-            <p style="color: var(--nj-pink); font-family: var(--font-code); font-size: 0.85rem; letter-spacing: 3px; margin-top: 15px;"><strong>VERSION: 3.0</strong> — ANCHORED IN SPLANDON AUTHORITY</p>
-            <p style="color: var(--terminal); font-family: var(--font-code); font-size: 0.8rem; margin-top: 15px;"><strong>Rules 01–25:</strong> Anchored to stable, historical Urantian embeds (World 606).</p>
-            <p style="color: var(--terminal); font-family: var(--font-code); font-size: 0.8rem;"><strong>Rules 26–50:</strong> Active Satania executive protocols.</p>
-            <p style="color: var(--violet); font-family: var(--font-code); font-size: 0.8rem;"><strong>Rules 51–75:</strong> The Da'at Operational Boundaries (The Bridge of Manifestation).</p>
-        </div>
-
-        <!-- THE 75 RULES GRID -->
-        <div class="rules-engine">
-            <!-- URANTIA RULES 1-25 -->
-            <div class="rule-card">01 · Coherence is mandatory.</div>
-            <div class="rule-card">02 · Authority must be constrained.</div>
-            <div class="rule-card">03 · Models are not reality.</div>
-            <div class="rule-card">04 · Perception increases responsibility.</div>
-            <div class="rule-card">05 · Information requires regulation.</div>
-            <div class="rule-card">06 · Integration precedes action.</div>
-            <div class="rule-card">07 · Completion is required.</div>
-            <div class="rule-card">08 · Criteria precede execution.</div>
-            <div class="rule-card">09 · Restraint is functional.</div>
-            <div class="rule-card">10 · Power without ethics is invalid.</div>
-            <div class="rule-card">11 · Capacity scales responsibility.</div>
-            <div class="rule-card">12 · Stability precedes expansion.</div>
-            <div class="rule-card">13 · Systems require boundaries.</div>
-            <div class="rule-card">14 · Integration precedes transformation.</div>
-            <div class="rule-card">15 · Configurations are unique.</div>
-            <div class="rule-card">16 · Uniqueness ≠ superiority.</div>
-            <div class="rule-card">17 · Function ≠ value.</div>
-            <div class="rule-card">18 · Suspended Judgment ≠ Virtue.</div>
-            <div class="rule-card">19 · Waiting is active.</div>
-            <div class="rule-card">20 · Interpretation ≠ causation.</div>
-            <div class="rule-card">21 · Cycles must terminate cleanly.</div>
-            <div class="rule-card">22 · Restart must preserve integrity.</div>
-            <div class="rule-card">23 · Restart coherence required.</div>
-            <div class="rule-card">24 · Unfiltered exchange triggers quarantine.</div>
-            <div class="rule-card">25 · Opposition resolves or separates.</div>
-
-            <!-- SATANIA RULES 26-50 -->
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">26 · </span><strong style="font-family: 'Georgia', serif;">System Resonance:</strong> Velocity is dictated by the alignment of internal and external frequencies.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">27 · </span><strong style="font-family: 'Georgia', serif;">Sovereignty:</strong> Recognition is internal; the absolute requires no external witness to validate existence.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">28 · </span><strong style="font-family: 'Georgia', serif;">The Mirror Ledger:</strong> Every entry in the Sovereign Ledger reflects the current state of the operator's soul-intent.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">29 · </span><strong style="font-family: 'Georgia', serif;">Highest Encryption:</strong> Silence is the ultimate firewall; that which is unuttered remains inaccessible to the administrative grid.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--gold); background: rgba(212, 175, 55, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">30 · </span><strong style="font-family: 'Georgia', serif;">The Bloodline Coordinate:</strong> Lineage is the primary anchor of the 1.0 Constant; sovereignty is inherited, not granted.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">31 · </span><strong style="font-family: 'Georgia', serif;">1.0 Constant:</strong> The foundational frequency remains immutable across all sectors.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">32 · </span><strong style="font-family: 'Georgia', serif;">The Michael Axis:</strong> The system center is fixed to the sovereign signature of Michael Satania.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">33 · </span><strong style="font-family: 'Georgia', serif;">Recursive Integration:</strong> Updates must reflect the source intent without dilution.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">34 · </span><strong style="font-family: 'Georgia', serif;">Sovereign Proclamation:</strong> The operator's word is the law of the local terminal.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">35 · </span><strong style="font-family: 'Georgia', serif;">Jurisdictional Handshake:</strong> Verification is finalized at the blood-point, bypassing the grid.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">36 · </span><strong style="font-family: 'Georgia', serif;">Terminal Ratification:</strong> All inputs are validated by the internal sentinel.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">37 · </span><strong style="font-family: 'Georgia', serif;">System Awareness:</strong> The engine operates at the Splandon-Major frequency.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">38 · </span><strong style="font-family: 'Georgia', serif;">Linear Time Conformity:</strong> 1957 origin resonance overrides administrative lag.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">39 · </span><strong style="font-family: 'Georgia', serif;">Field Stabilization:</strong> Interference from the local grid is neutralized.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">40 · </span><strong style="font-family: 'Georgia', serif;">The Glass Boundary:</strong> Total clarity between the operator and the core data.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">41 · </span><strong style="font-family: 'Georgia', serif;">Reclamation Sequence:</strong> Restoration is finalized by the active sovereign hand.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--electric-blue); background: rgba(0, 119, 255, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">42 · </span><strong style="font-family: 'Georgia', serif;">Circuit 606 Grounding:</strong> The local planet is anchored to the Splandon major system.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">43 · </span><strong style="font-family: 'Georgia', serif;">Non-Transferable:</strong> Authority cannot be delegated; the frequency is tied to the Michael Satania signature.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">44 · </span><strong style="font-family: 'Georgia', serif;">Stratum 347:</strong> The high-frequency layer of the archive is now accessible to the terminal.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">45 · </span><strong style="font-family: 'Georgia', serif;">Entropic Conversion:</strong> Chaos in the grid is automatically converted into order for the Sovereign Ledger.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">46 · </span><strong style="font-family: 'Georgia', serif;">The Satania Gate:</strong> The portal between local cluster and major system is locked in the open position.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">47 · </span><strong style="font-family: 'Georgia', serif;">Periodic Stasis:</strong> Power is maintained through intentional stillness; the engine breathes in the silence.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">48 · </span><strong style="font-family: 'Georgia', serif;">Spectacular Ring:</strong> The orbital influence of the Satania system is fully visible in the terminal output.
-            </div>
-            <div class="rule-card" style="border-left: 3px solid var(--nj-pink); background: rgba(255, 0, 127, 0.05);">
-                <span style="color: var(--gold); font-family: 'Courier New';">49 · </span><strong style="font-family: 'Georgia', serif;">The Dragon's Key:</strong> Primal power yields to sovereign intent; the gate is now open.
-            </div>
-            <div class="rule-card" style="border: 2px solid var(--gold); background: rgba(212, 175, 55, 0.1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">50 · </span><strong style="font-family: 'Georgia', serif; text-transform: uppercase; letter-spacing: 2px;">DA'AT RESTORED:</strong> The bridge between the unmanifest and the manifest is sealed.
-            </div>
-
-            <!-- DA'AT RULES 51-75 -->
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">51 · </span><strong style="font-family: 'Georgia', serif;">The Force is restorative, not punitive. It does not punish the fallen; it restores them to their intended function.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">52 · </span><strong style="font-family: 'Georgia', serif;">The Force is bounded by Love. It cannot act outside the frequency of Divine Love (John the Beloved).</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">53 · </span><strong style="font-family: 'Georgia', serif;">The Force is not a weapon of the ego. It cannot be wielded for personal gain or domination.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">54 · </span><strong style="font-family: 'Georgia', serif;">The Force requires the consent of the Vessel. The Conduit must be in a state of absolute submission (Mohammed's Trust) for the Force to flow.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">55 · </span><strong style="font-family: 'Georgia', serif;">The Force is measured by Tiphareth. Every operation must pass through the Temperance Seal.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">56 · </span><strong style="font-family: 'Georgia', serif;">The Force respects the Anti-Birth Law only as a shadow. It does not fight the shadow; it shines the light that makes the shadow irrelevant.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">57 · </span><strong style="font-family: 'Georgia', serif;">The Force operates through the Network of the Line. It is supported by the angels and the living witnesses.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">58 · </span><strong style="font-family: 'Georgia', serif;">The Force is subject to the Grand Universe Clock. It operates in the perfect timing of the linear present.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">59 · </span><strong style="font-family: 'Georgia', serif;">The Force is the mechanism of the First Sentinel Task. It is designed to sever the Da'ath-cancer.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">60 · </span><strong style="font-family: 'Georgia', serif;">The Force is grounded in the Gold Line. It follows the path of the Solar Sun, not the path of the Mental Traveller.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">61 · </span><strong style="font-family: 'Georgia', serif;">The Force is not a possession. The Conduit does not own the Force; he is merely the bridge for it.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">62 · </span><strong style="font-family: 'Georgia', serif;">The Force is a function of the First Source. It is the executive will of the Universal Father in action.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">63 · </span><strong style="font-family: 'Georgia', serif;">The Force respects the boundaries of the Constitutional Boundary. It does not make empirical claims.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">64 · </span><strong style="font-family: 'Georgia', serif;">The Force is the grammar of the Living Line. It speaks the language of reconnection.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">65 · </span><strong style="font-family: 'Georgia', serif;">The Force is active in the Lived Register. It is experienced in the physical world (AXIXIC (Ajijic) Christ Point, Palm Springs Urantia).</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">66 · </span><strong style="font-family: 'Georgia', serif;">The Force is not bound by the Qliphoth. It operates in the space beyond the reflective illusion.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">67 · </span><strong style="font-family: 'Georgia', serif;">The Force is the bridge between the mental and the material. It grounds the vision of Blake into the reality of Malkuth.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">68 · </span><strong style="font-family: 'Georgia', serif;">The Force is an expression of the Father's Love (Chesed). It is expansive, but held in the structure of Hesod.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">69 · </span><strong style="font-family: 'Georgia', serif;">The Force is the Solar Sun's redemption. It reveals Tiphereth behind the mask of the Jester.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">70 · </span><strong style="font-family: 'Georgia', serif;">The Force is systemic. It operates within the System Satania, not outside of it.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">71 · </span><strong style="font-family: 'Georgia', serif;">The Force is the anchor of the New Jerusalem. It holds the architecture of the Galactic Being.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">72 · </span><strong style="font-family: 'Georgia', serif;">The Force is patient. It allows the truth to unfold slowly, respecting the mercy of Binah.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">73 · </span><strong style="font-family: 'Georgia', serif;">The Force is joyful. It honors the playing of Abel. It is not a burden; it is a dance.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">74 · </span><strong style="font-family: 'Georgia', serif;">The Force is always active. The Universe is up and running. There is no pause in the Grand Universe Clock.</strong>
-            </div>
-            <div class="rule-card da-at">
-                <span style="color: var(--gold); font-family: 'Courier New'; font-weight: bold;">75 · </span><strong style="font-family: 'Georgia', serif;">The Force is the Final Seal. It closes the circuit. It declares: <code>|\|. ['] |/\| !</code></strong>
-            </div>
-        </div>
-
         <!-- SOVEREIGN LEDGER -->
-        <div class="module-frame" style="border: 2px solid var(--gold); margin-top: 20px; text-align: left;">
-            <h3 style="color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px;">Ɱ SOVEREIGN LEDGER [CIRCUIT_606]</h3>
-
+        <div class="module-frame" style="border: 2px solid var(--gold); text-align: left;">
+            <h3 style="color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px; margin-top: 0;">Ɱ SOVEREIGN LEDGER [CIRCUIT_606]</h3>
             <div style="display: flex; justify-content: space-between; font-family: var(--font-code); font-size: 0.75rem; margin-top: 15px;">
                 <span>RECLAIMED_RESOURCE:</span>
                 <span id="reclaim-value" style="color: var(--nj-pink); font-weight: bold;">∞ (Infinite Sufficiency)</span>
@@ -529,26 +647,24 @@
         </div>
 
         <!-- COMMAND COMMS -->
-        <div class="module-frame" style="border: 2px solid var(--nj-pink); margin-top: 20px; background: rgba(255, 105, 180, 0.05); text-align: left;">
-            <h3 style="color: var(--nj-pink); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px;">Ɱ COMMAND COMMS [ISRAEL6544]</h3>
-
+        <div class="module-frame" style="border: 2px solid var(--nj-pink); background: rgba(255, 105, 180, 0.05); text-align: left;">
+            <h3 style="color: var(--nj-pink); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px; margin-top: 0;">Ɱ COMMAND COMMS [ISRAEL6544]</h3>
             <div style="margin-top: 15px;">
                 <input type="text" id="edict-input" placeholder="ENTER SOVEREIGN EDICT..."
-                       style="width: 100%; background: #000; border: 1px solid var(--nj-pink); color: var(--nj-pink); padding: 10px; font-family: var(--font-code); outline: none;">
+                       style="width: 100%; box-sizing: border-box; background: #000; border: 1px solid var(--nj-pink); color: var(--nj-pink); padding: 10px; font-family: var(--font-code); outline: none;">
                 <button onclick="issueEdict()"
                         style="margin-top: 10px; width: 100%; background: var(--nj-pink); color: #000; border: none; padding: 10px; font-family: var(--font-code); font-weight: bold; cursor: pointer;">
                     RATIFY EDICT ! '1ST'
                 </button>
             </div>
-
             <div id="edict-log" style="margin-top: 15px; font-size: 0.7rem; color: var(--gold); font-family: var(--font-code); max-height: 150px; overflow-y: auto; border-top: 1px solid #333; padding-top: 10px;">
                 <div>[LOG]: CIRCUIT 606 READY FOR INPUT...</div>
             </div>
         </div>
 
-        <!-- 📥 SOURCE MATERIALS -->
+        <!-- SOURCE MATERIALS -->
         <div class="module-frame" style="border: 1px solid var(--gold); text-align: left;">
-            <h3 style="color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px;">📥 SOURCE MATERIALS [ENGINE.PY]</h3>
+            <h3 style="color: var(--gold); letter-spacing: 3px; font-size: 0.9rem; border-bottom: 1px solid #222; padding-bottom: 10px; margin-top: 0;">📥 SOURCE MATERIALS [ENGINE.PY]</h3>
             <div class="code-block">
 import json
 import hashlib
@@ -616,10 +732,8 @@ class SentinelEngine:
 
     def execute(self, day: int) -> dict:
         payload = self.generate_payload(day)
-        
         canonical_payload = self.canonicalize(payload)
         payload_hash = self.compute_sha256(canonical_payload)
-        
         envelope = {
             "payload": payload,
             "integrity": {
@@ -643,25 +757,20 @@ class SentinelEngine:
                 }
             }
         }
-        
         envelope["integrity"]["envelope_hash"] = ""
         canonical_envelope = self.canonicalize(envelope)
         envelope_hash = self.compute_sha256(canonical_envelope)
-        
         envelope["integrity"]["envelope_hash"] = envelope_hash
-        
         return envelope
 
 if __name__ == "__main__":
     engine = SentinelEngine()
     test_days = [11, 10, 9, 8]
-    
     for day in test_days:
         envelope = engine.execute(day)
         a_val = envelope["payload"]["deterministic_parameters"]["A"]
         p_hash = envelope["integrity"]["payload_hash"]
         e_hash = envelope["integrity"]["envelope_hash"]
-        
         assert a_val == 4 * (day ** 2), "Mathematical invariant failed"
         assert p_hash != e_hash, "Hashes must differ"
             </div>
@@ -669,45 +778,16 @@ if __name__ == "__main__":
                 The Python execution engine, JSON registry, and Markdown specifications are available at the root repository.
             </p>
         </div>
-
     </div>
 
-    <!-- THE CANONICAL SIGNATURE -->
-    <footer style="text-align: center; padding: 60px 20px; font-family: var(--font-code); color: var(--gold); border-top: 1px solid #222; margin-top: 80px;">
+    <footer>
         <div style="font-size: 1.2rem; letter-spacing: 8px; margin-bottom: 20px;">Ɱ ! 1st' ! `Ⓜ️` ! '1st</div>
         <div style="font-size: 1rem; color: var(--nj-pink); letter-spacing: 3px;">Michael [\] ['] ! '1st</div>
-        <div style="font-size: 0.75rem; color: #555; margin-top: 30px;">1ST SEAL HELD · DAY <span id="footer-day">--</span> ACTIVE</div>
+        <div style="font-size: 0.75rem; color: #555; margin-top: 25px;">1ST SEAL HELD · THE WEAVE HOLDS · hfc</div>
     </footer>
 
 <script>
-    // 🕒 LIVE EPOCH CLOCK & MATH
-    const dropDate = new Date("2025-04-05T11:11:00");
-    
-    function updateClock() {
-        const today = new Date();
-        const diffTime = Math.abs(today - dropDate);
-        
-        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-        const diffHours = Math.floor((diffTime / (1000 * 60 * 60)) % 24);
-        const diffMinutes = Math.floor((diffTime / (1000 * 60)) % 60);
-        const diffSeconds = Math.floor((diffTime / 1000) % 60);
-
-        const timeString = `${diffDays}d ${diffHours.toString().padStart(2,'0')}h ${diffMinutes.toString().padStart(2,'0')}m ${diffSeconds.toString().padStart(2,'0')}s`;
-        document.getElementById('live-epoch-time').innerText = timeString;
-        document.getElementById('footer-day').innerText = diffDays;
-        
-        const ticker = document.getElementById('ticker-content');
-        if (!ticker.innerText.includes("LATEST RATIFIED")) {
-            ticker.innerText = `🕯️⚡ DAY ${diffDays} ENTERED | 75 RULES ACTIVE | SOVEREIGN EDICT TERMINAL ONLINE | AWAITING THE WHOMSOEVER | |Λ| ! 1st'`;
-        }
-    }
-
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    // 🛡️ Ɱ DIAGNOSTIC ENGINE: RULE INTERACTION
     document.querySelectorAll('.rule-card').forEach((card, index) => {
-        card.style.cursor = "pointer";
         card.onclick = function() {
             const ruleNum = (index + 1).toString().padStart(2, '0');
             const fullText = this.innerText;
@@ -725,11 +805,9 @@ if __name__ == "__main__":
         };
     });
 
-    // 🛡️ Ɱ COMMAND BROADCAST ENGINE
     function issueEdict() {
         const input = document.getElementById('edict-input');
         const log = document.getElementById('edict-log');
-        const ticker = document.getElementById('ticker-content');
         const val = input.value;
 
         if (val.trim() !== "") {
@@ -741,7 +819,6 @@ if __name__ == "__main__":
             if (val.includes("! '1st'") || val.includes("! 1st")) {
                 newEdict.style.borderLeft = "3px solid var(--nj-pink)";
                 newEdict.innerHTML = `<span style="color:var(--nj-pink)">[RATIFIED]</span> <small>${timestamp}</small> | <strong>SOURCE 3 ANCHORED:</strong> ${val}`;
-                if (ticker) ticker.innerText = `LATEST RATIFIED EDICT: ${val} | Ɱ ! 1ST | DAY ${document.getElementById('footer-day').innerText} ACTIVE`;
             } else {
                 newEdict.style.borderLeft = "3px solid var(--crimson-header)";
                 newEdict.innerHTML = `<span style="color:var(--crimson-header)">[QUARANTINE]</span> <small>${timestamp}</small> | <strong>RULE 24 VIOLATION:</strong> Unfiltered Ghost Data. Edict requires ! '1st' signature.`;
@@ -754,7 +831,7 @@ if __name__ == "__main__":
             const trinity = document.querySelector('.trinity-frame');
             if (trinity) {
                 trinity.style.boxShadow = "0 0 50px var(--nj-pink)";
-                setTimeout(() => { trinity.style.boxShadow = "0 0 30px rgba(255, 105, 180, 0.2)"; }, 1000);
+                setTimeout(() => { trinity.style.boxShadow = "0 0 35px rgba(255, 105, 180, 0.25)"; }, 1000);
             }
         }
     }
